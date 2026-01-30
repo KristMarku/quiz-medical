@@ -4,42 +4,84 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh; /* better than height for mobile */
     margin: 0;
+    padding: 10px; /* space on small screens */
+    box-sizing: border-box;
 }
 
+/* MAIN CONTAINER */
 .container {
     background: white;
     padding: 25px;
-    width: 420px;
+    width: 100%;
+    max-width: 600px; /* bigger on desktop */
     border-radius: 10px;
     box-shadow: 0 10px 20px rgba(0,0,0,0.1);
     text-align: center;
 }
 
+/* HIDE */
 .hidden {
     display: none;
 }
 
+/* INPUTS & BUTTONS */
 select, button {
     width: 100%;
-    padding: 10px;
+    padding: 12px;
     margin-top: 15px;
     font-size: 16px;
+    border-radius: 5px;
 }
 
+/* OPTIONS */
 .option {
     background: #eee;
-    padding: 10px;
-    margin: 8px 0;
-    border-radius: 5px;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
     cursor: pointer;
+    transition: background 0.2s ease;
+    font-size: 16px;
 }
 
 .option:hover {
     background: #ddd;
 }
 
+/* SELECTED (before answer) */
 .option.selected {
     background: #bcdcff;
+}
+
+
+/* ============================
+   MOBILE OPTIMIZATION
+   ============================ */
+@media (max-width: 600px) {
+
+    body {
+        align-items: flex-start; /* better scrolling */
+        padding-top: 20px;
+    }
+
+    .container {
+        padding: 18px;
+        max-width: 95%;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .option {
+        font-size: 17px;
+        padding: 14px;
+    }
+
+    select, button {
+        font-size: 17px;
+        padding: 14px;
+    }
 }
